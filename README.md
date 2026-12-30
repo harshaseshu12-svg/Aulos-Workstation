@@ -3,7 +3,7 @@
 **Works with ANY VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more) **as well as MuseScore Studio 4.**
 
 > [!IMPORTANT]
-> **Universal VST3 Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.4** is a standard **VST3 plugin** that drops into **any DAW or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular AU/VST3 node router, cross-track Bus A–D sidechaining, drawable MSEG automation, and a local ONNX studio assistant.
+> **Universal VST3 Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.4** is a standard **VST3 plugin** that drops into **any DAW or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular VST3 node router (VST3 hosting only), cross-track Bus A–D sidechaining, drawable MSEG automation, and a local ONNX studio assistant.
 
 ### Official Trailer (1080p)
 
@@ -29,7 +29,7 @@ Scorewriters like **MuseScore Studio 4** have made huge leaps in playback realis
 Aulos Workstation 4.4 embeds a complete, self-contained **desktop studio workspace** inside a single `.vst3` plugin insert:
 
 - **Timecode-Locked 3D Spatializer (`BinauralDSP` + `HOA3`):** Reads MuseScore's `ProcessContext` (`tempo`, `projectTimeMusic`, `timeSigNumerator/Denominator`) to lock 3D paths, LFOs, and MSEGs directly to your score's **Bar.Beat** grid—with constant-speed arc-length retiming between pinned anchors.
-- **Topological Per-Pin Audio Graph (`ModularFXRack`):** Hosts up to **32 simultaneous AU (macOS) and VST3 plugins** with individual `L`, `R`, `SC` (Sidechain), `MIDI`, and `CV` pins, multi-cable summing/splitting, equal-power Wet/Dry mixing, Gain, Solo, and cycle-guarded topological execution.
+- **Topological Per-Pin Audio Graph (`ModularFXRack`):** Hosts up to **32 simultaneous VST3 plugins** (VST3 hosting only, not Audio Units / AU) with individual `L`, `R`, `SC` (Sidechain), `MIDI`, and `CV` pins, multi-cable summing/splitting, equal-power Wet/Dry mixing, Gain, Solo, and cycle-guarded topological execution.
 - **In-Process Cross-Track Bus (`SharedCrossTrackBus A–D`):** Because MuseScore loads all VST3 instances in the same process, any `Aulos Workstation` instance can publish audio + envelope peaks to lock-free `Bus A–D` so another track's `Aulos Workstation` instance can receive it for true inter-track sidechain ducking or aux processing.
 - **Local INT8 ONNX Intent & Slot Engine (`IntentEngine`):** A compact **472.7 KB** INT8-quantized Transformer encoder runs locally via **ONNX Runtime** (`< 1 ms` CPU inference, strictly off the audio thread) to turn natural commands in the Home **Spotlight** bar into structured actions, paired with a live fuzzy parameter resolver that inspects whatever third-party plugins you have loaded.
 - **Self-Contained State (`AUT4` & `.aulos`):** Saves your 3D keyframes, 32 FX slots + their normalized knob values, per-pin cables, 16 modulation routes, custom MSEG curve, Bus A–D routing, and all 142 audiophile settings directly inside your `.mscz` score—or exports them as portable `.aulos` patch files.
@@ -82,7 +82,7 @@ Download the latest release from [**Releases (`v4.4.0`)**](https://github.com/ha
 ---
 
 ### Per-Pin Node Graph & FX Rack
-- **Adding & Loading Plugins:** Click **`+ Add Plugin Node`** (up to 32 nodes). Select any node to inspect it on the right. Use the **Google-style search bar** (supports `au:`, `vst3:`, `-exclude`, multi-word queries, and fuzzy matching) or browse the grouped **Audio Units / VST3** dropdown. Plugins load asynchronously so heavy libraries won't freeze the UI.
+- **Adding & Loading Plugins:** Click **`+ Add Plugin Node`** (up to 32 nodes). Select any node to inspect it on the right. Use the **Google-style search bar** (supports `vst3:`, `-exclude`, multi-word queries, and fuzzy matching) or browse the grouped **VST3** dropdown (**VST3 hosting only** — Audio Units / AU are not hosted). Plugins load asynchronously so heavy libraries won't freeze the UI.
 - **Auto-Wiring & Per-Pin Cables:** Newly loaded plugins are automatically spliced into `Audio In → FX → 3D Spatial`. To customize routing, drag from any output pin (`L`, `R`, `MIDI`) to any input pin (`L`, `R`, `SC`, `MIDI`, `CV`). Multiple cables can sum into the same pin or split out of any pin. **Right-click** any cable to delete it.
 - **Per-Node Mixing:** Adjust **Active**, **Solo**, **Wet/Dry**, **Gain**, or click **Open UI** to pop open the third-party plugin's native editor window.
 - **Cross-Track Bus (`Bus A–D`):**
@@ -131,7 +131,7 @@ This section documents every subsystem inside **Aulos Workstation 4.4** down to 
 - **Dynamic Speaker Arrangements (`setBusArrangements`):**
   - **Accepted Inputs:** `kMono`, `kStereo`, `k71_4`, `kAmbi1stOrderACN` (4 ch), `kAmbi2cdOrderACN` (9 ch), and `kAmbi3rdOrderACN` (16 ch).
   - **Negotiated Outputs:** `kStereo` (binaural stereo) or `kAmbi3rdOrderACN` (16-channel 3rd-order Ambisonics).
-- **Sample-Rate & Block-Size Adaptation (`setupProcessing`):** Accepts any positive `setup.sampleRate` from the host (defaulting to `44100.0 Hz` only if `<= 0`) and propagates it to `BinauralDSP`, timecode math, Eclipsa capture, and all hosted AU/VST3 sub-plugins.
+- **Sample-Rate & Block-Size Adaptation (`setupProcessing`):** Accepts any positive `setup.sampleRate` from the host (defaulting to `44100.0 Hz` only if `<= 0`) and propagates it to `BinauralDSP`, timecode math, Eclipsa capture, and all hosted VST3 sub-plugins.
 
 ### 5.2 Host Timecode & Bar.Beat Retiming
 - **Host Transport Sync:** Each audio block inspects `ProcessContext` (`tempo`, `projectTimeMusic`, `projectTimeSamples`, `timeSigNumerator`, `timeSigDenominator`). When transport is stopped or unavailable, time advances smoothly via `numSamples / sample_rate_`.
@@ -158,7 +158,7 @@ Implemented in `HostedFX.hpp` and executed in `MuseScore3DSpatialVST3.cpp`:
 - **35 Graph Nodes (`kNumGraphNodes = 35`):** `0 = Audio In`, `1..32 = FX Slot 1..32` (`kNumFXSlots = 32`), `33 = 3D Spatializer`, `34 = Audio Out`.
 - **5 Pin Types:** `Audio L (0)`, `Audio R (1)`, `Sidechain SC (2)`, `MIDI (3)`, `Mod CV (4)`. Multiple cables can sum into any input pin or split out of any output pin.
 - **Cycle-Guarded Execution:** Each block runs Kahn's topological sort (`indeg[]` + queue) on the pre-allocated node buffers (`node_in_l_`, `node_in_r_`, `node_out_l_`, `node_out_r_`), preventing feedback loops while supporting per-node **Active**, **Solo**, **Wet/Dry** equal-power mix, and **Gain**.
-- **In-Process Plugin Hosting:** Loads **Audio Units (AU)** on macOS (`AudioComponentInstanceNew` / `AudioUnitRender`) and **VST3** bundles on macOS, Windows, and Linux (automatically skipping `Aulos Workstation.vst3` to prevent self-recursion).
+- **In-Process Plugin Hosting (VST3 Hosting Only):** Loads **VST3** bundles on macOS, Windows, and Linux (**VST3 hosting only**, not Audio Units / AU; automatically skipping `Aulos Workstation.vst3` to prevent self-recursion).
 
 ### 5.6 Modulation Matrix & Cross-Track Bus
 - **16 Any-to-Any Routes (`kNumModRoutes = 16`):** Each `ModRoute` maps any source (`Path Ext`, `Azimuth`, `Elevation`, `Distance`, `Audio Env`, `Transient`, `Tempo LFO`, `MSEG Curve`, `MIDI CC1/CC11/Velocity/PitchBend`, `Bus A–D Env`, or any hosted FX parameter) to any target (Spatial parameters, `FX Wet/Dry`, `FX Gain`, or any hosted FX parameter) with `min_norm`, `max_norm`, and `invert`.
@@ -168,7 +168,7 @@ Implemented in `HostedFX.hpp` and executed in `MuseScore3DSpatialVST3.cpp`:
 Implemented in `IntentEngine.hpp` and trained via `vst3_spatial/model/train_export_intent_onnx.py`:
 - **Model:** `aulos_workstation_intent_int8.onnx` (~473 KB INT8-quantized Transformer) + `vocab.txt` bundled in `Contents/Resources/`.
 - **Execution:** Runs strictly off the audio thread via **ONNX Runtime** (`IntraOpNumThreads = 1`), classifying 7 `IntentKind` actions (`SetStage`, `BindModulator`, `LoadPlugin`, `WirePin`, `SetSetting`, `Navigate`, `ExportEclipsa`) and extracting BIO slots (`src_slot`, `tgt_slot`, `plg_slot`, `val_slot`).
-- **Fuzzy Parameter Resolver:** Matches extracted parameter phrases live against all parameters exposed by the currently loaded third-party AU/VST3 plugins.
+- **Fuzzy Parameter Resolver:** Matches extracted parameter phrases live against all parameters exposed by the currently loaded third-party VST3 plugins.
 
 ### 5.8 UI, Persistence & 142 Audiophile Settings
 - **Native / Cross-Platform UIs:** macOS uses native Cocoa + `NSOpenGLView` (`SpatialPlugView.mm`); Windows uses Win32 + DirectX 11 + Dear ImGui; Linux uses X11 + OpenGL 3 + Dear ImGui (`CrossPlatformPlugView.cpp`).
