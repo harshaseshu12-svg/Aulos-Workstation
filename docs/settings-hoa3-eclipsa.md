@@ -1,6 +1,6 @@
 # 8.3 HOA3 & Eclipsa (20 Settings)
 
-Controls 3rd-Order Ambisonics (16-channel ACN/SN3D) spherical harmonic encoding, near-field compensation, binaural HOA decoding, and Google/AOM Eclipsa Audio IAMF export formatting.
+Controls 3rd-Order Ambisonics (16-channel ACN/SN3D) spherical harmonic encoding, Max-rE decoding, and Google/AOM Eclipsa Audio IAMF export formatting.
 
 ## Quick Reference Table
 
@@ -29,144 +29,164 @@ Controls 3rd-Order Ambisonics (16-channel ACN/SN3D) spherical harmonic encoding,
 
 ---
 
-## Detailed Parameter Guide
+## Detailed Parameter-by-Parameter Guide
 
 ### 1. Ambisonics Max Order (`hoa_order_cap`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `1.0` to `3.0` ord
 - **Default:** `3.0` ord
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`1.0` to `3.0` `ord`, default `3.0`).
+- **What It Does:** Caps the maximum Ambisonics encoding order (`1` = 4ch, `2` = 9ch, `3` = 16ch HOA3).
+- **Practical Tip:** Keep at `3` for full 3rd-Order Ambisonics precision and Eclipsa IAMF compatibility.
 
 ### 2. ACN Channel Ordering (IAMF) (`hoa_acn_ordering`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **ACN Channel Ordering (IAMF)** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Enforces AmbiX **ACN** (Ambisonics Channel Number) channel ordering (`0..15`) required by Eclipsa Audio / IAMF.
+- **Practical Tip:** Leave `On` for all modern spatial renderers, YouTube/Eclipsa, and Reaper.
 
 ### 3. SN3D Normalization (IAMF) (`hoa_sn3d_norm`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **SN3D Normalization (IAMF)** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Enforces **SN3D** (Schmidt Semi-Normalized) spherical harmonic scaling required by the AmbiX and IAMF standards.
+- **Practical Tip:** Leave `On` alongside ACN ordering.
 
 ### 4. Max-rE Dual-Band Weighting (`hoa_maxre_weight`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `100.0` %
 - **Default:** `85.0` %
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`0.0` to `100.0` `%`, default `85.0`).
+- **What It Does:** Applies dual-band **Max-rE** spatial weighting during HOA decoding to sharpen localization and reduce side-lobe leakage.
+- **Practical Tip:** Leave `On` for tighter phantom imaging on headphones and speaker arrays.
 
 ### 5. Max-rE Crossover Frequency (`hoa_maxre_xover_hz`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `300.0` to `1200.0` Hz
 - **Default:** `700.0` Hz
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`300.0` to `1200.0` `Hz`, default `700.0`).
+- **What It Does:** Crossover frequency separating basic velocity decoding (lows) from Max-rE energy-vector decoding (highs).
+- **Practical Tip:** Default `700 Hz` matches human low/high-frequency spatial hearing.
 
 ### 6. In-Phase Decoder Bias (`hoa_inphase_bias`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `100.0` %
 - **Default:** `20.0` %
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`0.0` to `100.0` `%`, default `20.0`).
+- **What It Does:** Biases the Ambisonics decoder toward an in-phase response, suppressing out-of-phase rear lobes at a slight cost to sharpness.
+- **Practical Tip:** Increase slightly (`0.15–0.30`) if listeners sit off-center in speaker rigs.
 
 ### 7. Virtual Speaker Array (Ch) (`hoa_virtual_speakers`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `8.0` to `32.0` ch
 - **Default:** `16.0` ch
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`8.0` to `32.0` `ch`, default `16.0`).
+- **What It Does:** Number of virtual loudspeaker points used by the internal HOA-to-binaural decoder.
+- **Practical Tip:** Default `16–24` virtual speakers gives smooth 360° spherical coverage.
 
 ### 8. IAMF Profile (0=Simple,1=Base) (`iamf_profile_tier`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `1.0` idx
 - **Default:** `1.0` idx
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`0.0` to `1.0` `idx`, default `1.0`).
+- **What It Does:** Selects the IAMF profile metadata written to `.eclipsa_iamf.json` (`0 = Simple`, `1 = Base`).
+- **Practical Tip:** Use `0` for single-presentation HOA3 scenes; `1` for multi-element Eclipsa mixes.
 
 ### 9. Mix Presentation Target (`iamf_target_lufs`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-24.0` to `-12.0` LUFS
 - **Default:** `-18.0` LUFS
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`-24.0` to `-12.0` `LUFS`, default `-18.0`).
+- **What It Does:** Target integrated loudness (`LUFS`) recorded in the Eclipsa IAMF presentation metadata.
+- **Practical Tip:** Standard streaming/Eclipsa targets are `-14` to `-18 LUFS`.
 
 ### 10. True-Peak Limiter Ceiling (`iamf_true_peak_ceil`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-3.0` to `-0.1` dBTP
 - **Default:** `-1.0` dBTP
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`-3.0` to `-0.1` `dBTP`, default `-1.0`).
+- **What It Does:** True-peak ceiling (`dBTP`) metadata and limiter threshold for exported HOA3 scenes.
+- **Practical Tip:** Keep at `-1.0 dBTP` to prevent inter-sample clipping after opus/AAC encoding.
 
 ### 11. Embed Binaural Render Hint (`iamf_binaural_flag`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **Embed Binaural Render Hint** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Embeds a binaural-render hint inside the IAMF manifest for headphone playback devices.
+- **Practical Tip:** Leave `On` for headphone-first Eclipsa distribution.
 
 ### 12. HOA WAV Bit Depth (16/24/32) (`iamf_export_bitdepth`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `16.0` to `32.0` bit
 - **Default:** `32.0` bit
-- **Behavior:** Shapes the **Interaural Time Difference (ITD)** arrival-time model (`16.0` to `32.0` `bit`, default `32.0`). Higher values widen perceived lateral time-of-arrival cues across the left/right ears.
+- **What It Does:** Bit depth of the exported 16-channel HOA3 WAV (`16`, `24`, or `32`-bit IEEE float).
+- **Practical Tip:** Use `32` (IEEE Float) for lossless archival and DAW mastering; `24` for smaller delivery files.
 
 ### 13. Capture Pre-Roll Buffer (`iamf_capture_preroll`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `500.0` ms
 - **Default:** `50.0` ms
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`0.0` to `500.0` `ms`, default `50.0`).
+- **What It Does:** Pre-roll buffer in milliseconds captured before playback stabilization when arming Eclipsa Capture.
+- **Practical Tip:** Helps avoid clipped first-beat attacks when MuseScore starts playback.
 
 ### 14. TPDF Dither on 16/24-bit (`iamf_dither_enable`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **TPDF Dither on 16/24-bit** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Applies TPDF dither when exporting 16-bit or 24-bit HOA WAV files (automatically bypassed for 32-bit float).
+- **Practical Tip:** Keep `On` whenever exporting 16-bit or 24-bit.
 
 ### 15. Psychoacoustic Noise Shaping (`iamf_noise_shaping`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `100.0` %
 - **Default:** `45.0` %
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`0.0` to `100.0` `%`, default `45.0`).
+- **What It Does:** Shapes quantization noise into less audible ultra-high frequencies during 16-bit/24-bit export.
+- **Practical Tip:** Leave `On` for 16-bit deliverables; optional for 24-bit.
 
 ### 16. HOA Bus Output Trim (`iamf_hoa_gain_trim`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-12.0` to `12.0` dB
 - **Default:** `0.0` dB
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`-12.0` to `12.0` `dB`, default `0.0`).
+- **What It Does:** Master output trim in dB applied to the 16-channel HOA3 bus.
+- **Practical Tip:** Use to match headroom across multi-track Ambisonics stems.
 
 ### 17. W (0th-Order) Omni Trim (`iamf_w_channel_trim`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-6.0` to `6.0` dB
 - **Default:** `0.0` dB
-- **Behavior:** Configures **3rd-Order Ambisonics (HOA3) / Eclipsa IAMF** encoding, channel normalization (`ACN/SN3D`), or export behavior (`-6.0` to `6.0` `dB`, default `0.0`).
+- **What It Does:** Fine-tunes the 0th-order omnidirectional `W` channel gain relative to directional harmonics (`X, Y, Z...`).
+- **Practical Tip:** Keep at `0.0 dB` for accurate AmbiX balance; boost slightly for extra diffuse center weight.
 
 ### 18. Invert Z Elevation Axis (`iamf_z_axis_invert`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** Off
-- **Behavior:** Enables or disables **Invert Z Elevation Axis** (`Default: Off`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Inverts the vertical `Z` Ambisonics axis (`+El` ↔ `-El`) if integrating with non-standard coordinate hosts.
+- **Practical Tip:** Keep `Off` for standard ACN/SN3D.
 
 ### 19. Write .eclipsa_iamf.json (`iamf_sidecar_json`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **Write .eclipsa_iamf.json** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Writes the companion `.eclipsa_iamf.json` metadata manifest alongside every exported 16ch HOA WAV.
+- **Practical Tip:** Leave `On` for Eclipsa Audio / IAMF workflows.
 
 ### 20. Auto-Normalize Exported HOA (`iamf_auto_normalize`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** Off
-- **Behavior:** Enables or disables **Auto-Normalize Exported HOA** (`Default: Off`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Automatically normalizes the exported 16-channel HOA WAV peak to the True-Peak Ceiling after capture.
+- **Practical Tip:** Useful when exporting quiet solo passages; turn `Off` to preserve exact multi-stem relative levels.

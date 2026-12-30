@@ -1,55 +1,72 @@
 # 5. Modulation Matrix, MSEG & Cross-Track Bus A–D
 
-The **Mod Matrix** brings full DAW-style **MuseScore automation** to MuseScore Studio 4 and any VST3 host—with up to **16 simultaneous any-to-any modulation routes**.
+The **Mod Matrix** brings full DAW-style **MuseScore automation** to MuseScore Studio 4 and any VST3 host—allowing up to **16 simultaneous any-to-any modulation routes** per instance.
 
 ## How to Get Audio Automation Entirely Within MuseScore
 
-1. Insert **Aulos Workstation 4.4** on any track in MuseScore's Mixer.
-2. Open **Mod Matrix**, shape your beat-synced **MSEG automation curve** (or select **Tempo LFO**, **Audio Env**, **MIDI CC**, or **Bus A–D Env**), and bind it to spatial parameters or any hosted VST3 plugin knob.
-3. Optionally run **Aulos Workstation Companion (QML)** to turn your score's `pp–fff` dynamics and rehearsal marks into MSEG curves and `Bar.Beat` anchors automatically.
+1. Insert **Aulos Workstation 4.4** onto any track's Audio FX slot in MuseScore's Mixer.
+2. Open **Mod Matrix**, shape your beat-synced **MSEG automation curve** (or select **Tempo LFO**, **Audio Env**, **MIDI CC**, or **Bus A–D Env**), and bind it to spatial parameters (`Azimuth`, `Elevation`, `Distance`, `Spread`, `Room`) or any hosted VST3 plugin knob.
+3. Optionally run **Aulos Workstation Companion (QML)** to convert your score's `pp–fff` dynamics and rehearsal marks into MSEG curves and `Bar.Beat` anchors automatically.
 
 ---
 
-## Drawable MSEG Curve Editor
+## 1. Drawable MSEG Curve Editor
 
-At the top of the **Mod Matrix** page is a beat-synced **Multi-Segment Envelope Generator (MSEG)**:
-- **Click** anywhere on the grid to add a breakpoint.
-- **Drag** any breakpoint to shape your automation curve across `0.25` to `16.0` quarter notes (`MSEG Beats`).
-- **Right-click** a breakpoint to remove it (minimum 2 endpoints).
-- Syncs automatically to your MuseScore/DAW musical beat clock (`host_tempo` / `projectTimeMusic`).
-
----
-
-## Tempo LFO & Built-In Mod Sources
-
-- **Tempo LFO:** Period from `0.25` to `16.0` beats (`Sine`, `Triangle`, or `Saw`).
-- **16 Built-In Modulation Sources:**
-  - `Path Ext` (spatial path progress `0..1`)
-  - `Azimuth`, `Elevation`, `Distance`
-  - `Audio Env` (RMS follower with configurable Attack, Release, and Curve)
-  - `Transient` (peak-vs-slow-envelope transient detector)
-  - `Tempo LFO`, `MSEG Curve`
-  - `MIDI CC1` (Mod Wheel), `MIDI CC11` (Expression), `MIDI Velocity`, `PitchBend`
-  - `Bus A Env`, `Bus B Env`, `Bus C Env`, `Bus D Env` (cross-track sidechain envelope followers)
-- *(macOS also supports using any hosted FX parameter as a modulation source or target, plus **`Detect`** to wiggle a knob in a third-party plugin UI and bind its parameter ID automatically.)*
+At the top of **Mod Matrix** is a beat-synced **Multi-Segment Envelope Generator (MSEG)** grid:
+- **Left-click empty grid:** Inserts a new breakpoint `(beat_phase, value)`.
+- **Drag any breakpoint dot:** Shapes the curve smoothly across `0.25` to `16.0` quarter notes (**`MSEG Beats`**).
+- **Right-click a breakpoint:** Removes it (the two endpoints remain anchored).
+- **Musical Sync:** The MSEG phase locks to `projectTimeMusic` (`host_qn`) when the host provides musical time, or falls back to `path_clock_sec * host_tempo / 60.0`.
+- **Tension:** Global segment curvature can be tuned via `mod_mseg_tension` in **Settings**.
 
 ---
 
-## 16 Any-to-Any Modulation Routes
+## 2. Tempo LFO & Built-In Modulation Sources
 
-Click **`+ Add Mod Route`** (up to 16 routes). Each route includes:
-- **`En`:** Enable/disable the route.
-- **`Source` & `Target`:** Route any source to `3D Azimuth`, `3D Elevation`, `3D Distance`, `3D Spread`, `3D Room` (or hosted FX parameters on macOS).
-- **`Min` / `Max`:** Scale the modulation depth (`0.00–1.00`).
-- **`Inv`:** Invert the modulation polarity.
-- **Live Meter:** Real-time modulation output readout.
+### Tempo LFO
+- **`LFO Beats` (`0.25` – `16.0` quarter notes):** Beat-synced oscillator period (e.g., `1.0` = quarter note, `4.0` = 1 bar).
+- **Waveforms:** `Sine`, `Triangle`, and `Saw`.
+- **Phase & Smoothing:** Configurable via `mod_lfo_phase_deg` and `mod_lfo_smooth_ms` in **Settings**.
+
+### All 16 Built-In Modulation Sources
+
+| Index | Source Name | Signal Behavior |
+| :--- | :--- | :--- |
+| `0` | **Path Ext** | Normalized progress (`0.0–1.0`) along the current 3D Stage trajectory |
+| `1` | **Azimuth** | Current 3D Azimuth normalized from `-180°..+180°` to `0.0–1.0` |
+| `2` | **Elevation** | Current 3D Elevation normalized from `-90°..+90°` to `0.0–1.0` |
+| `3` | **Distance** | Current 3D Distance normalized from `0.5m..10.0m` to `0.0–1.0` |
+| `4` | **Audio Env** | RMS envelope follower shaped by `Attack`, `Release`, and `Env Curve` |
+| `5` | **Transient** | Fast peak minus slow envelope (`(peak - slow_env) * 3.0`) |
+| `6` | **Tempo LFO** | Beat-synced Sine / Triangle / Saw oscillator |
+| `7` | **MSEG Curve** | Live readout of your drawable MSEG envelope |
+| `8` | **MIDI CC1** | Incoming Modulation Wheel (`CC 1`, `0–127` → `0.0–1.0`) |
+| `9` | **MIDI CC11** | Incoming Expression (`CC 11`, `0–127` → `0.0–1.0`) |
+| `10` | **MIDI Vel** | Last Note-On velocity (`0.0–1.0`) |
+| `11` | **PitchBend** | 14-bit MIDI Pitch Bend (`0.0–1.0`, center `0.5`) |
+| `12–15` | **Bus A–D Env** | Peak envelope follower from shared Cross-Track `Bus A`, `B`, `C`, or `D` |
+
+*(On macOS, any parameter exposed by a loaded third-party VST3 plugin can also act as a Mod Source or Mod Target, and clicking **`Detect`** binds whichever knob you wiggle in the third-party plugin's UI.)*
 
 ---
 
-## Cross-Track Sidechain & Ducking (`Bus A–D`)
+## 3. Configuring the 16 Modulation Routes
 
-`SharedCrossTrackBus` is an in-process lock-free singleton holding **4 stereo audio + envelope buses (`Bus A–D`)**:
-1. On **Track 1** (e.g., Timpani or Kick), set **`Bus Send`** in the Node Graph toolbar to `Send → Bus A`.
-2. On **Track 2** (e.g., Strings or Choir):
-   - Set **`Bus Recv`** to `Recv ← Bus A` for aux audio mixing, **or**
-   - Pick **`Bus A Env`** as a Source in the **Mod Matrix** (with `Inv` checked) to duck Track 2 whenever Track 1 plays!
+Click **`+ Add Mod Route`** to reveal additional rows (up to `kNumModRoutes = 16`):
+- **`En`:** Enables or mutes the route.
+- **`Source` & `Target`:** Selects the modulation source and destination (`3D Azimuth`, `3D Elevation`, `3D Distance`, `3D Spread`, `3D Room`, or hosted FX parameters).
+- **`Min` & `Max` (`0.00–1.00`):** Maps the `0..1` source range onto a custom output range (for example, `Min 0.30`, `Max 0.70` keeps panning subtle).
+- **`Inv`:** Flips polarity (`1.0 - val`), essential for sidechain ducking.
+- **Live Meter:** Shows the real-time modulated value each block.
+
+---
+
+## 4. Cross-Track Sidechain & Ducking (`Bus A–D`)
+
+`SharedCrossTrackBus` is an in-process lock-free singleton holding **4 stereo audio + envelope buses (`Bus A`, `Bus B`, `Bus C`, `Bus D`)**, using `std::try_to_lock` so audio threads never block each other.
+
+### Step-by-Step: Duck Strings Whenever Timpani Hits
+1. On the **Timpani** track's Aulos Workstation instance, go to **Node Graph** and set **`Bus Send`** to **`Send → Bus A`**.
+2. On the **Strings** track's Aulos Workstation instance, go to **Mod Matrix** and click **`+ Add Mod Route`**.
+3. Set **Source** to **`Bus A Env`**, check **`Inv`** (Invert), set **Min** = `0.35`, **Max** = `1.00`, and **Target** to **`3D Distance`** (or a hosted compressor/gain parameter).
+4. Whenever Timpani plays, `Bus A Env` rises and pushes/ducks Strings cleanly in time with the score!

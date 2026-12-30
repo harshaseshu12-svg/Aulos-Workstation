@@ -31,158 +31,180 @@ Controls the head-related transfer function (HRTF) acoustic model: interaural ti
 
 ---
 
-## Detailed Parameter Guide
+## Detailed Parameter-by-Parameter Guide
 
 ### 1. Head Radius (ITD Model) (`hrtf_head_radius`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `6.5` to `11.0` cm
 - **Default:** `8.75` cm
-- **Behavior:** Shapes the **Interaural Time Difference (ITD)** arrival-time model (`6.5` to `11.0` `cm`, default `8.75`). Higher values widen perceived lateral time-of-arrival cues across the left/right ears.
+- **What It Does:** Sets the effective spherical head radius used by the Woodworth-Schlosberg Interaural Time Difference (ITD) model. Increasing the radius widens the physical path-length difference between the left and right ears, creating stronger lateral time-of-arrival cues on headphones.
+- **Practical Tip:** Keep near `8.75 cm` for average adult anatomy; nudge down to `8.0 cm` for tighter center focus or up to `9.5–10.5 cm` for exaggerated cinematic width.
 
 ### 2. ITD Delay Scale (`hrtf_itd_scale`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `150.0` %
 - **Default:** `100.0` %
-- **Behavior:** Shapes the **Interaural Time Difference (ITD)** arrival-time model (`0.0` to `150.0` `%`, default `100.0`). Higher values widen perceived lateral time-of-arrival cues across the left/right ears.
+- **What It Does:** Multiplies the computed ITD delay between ears without altering ILD or pinna cues. At `1.00x`, time-of-arrival matches physical acoustics; at `0.00x`, ITD is disabled for pure level/spectral panning.
+- **Practical Tip:** Use `0.70x–0.90x` on dense orchestral mixes to keep low-mid instruments mono-compatible while preserving 3D localization.
 
 ### 3. ILD Head Shadow Depth (`hrtf_ild_strength`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `150.0` %
 - **Default:** `100.0` %
-- **Behavior:** Controls **Interaural Level Difference (ILD)** high-frequency head shadowing (`0.0` to `150.0` `%`, default `100.0`). Governs how strongly contralateral frequencies attenuate as the source pans off-axis.
+- **What It Does:** Scales the high-frequency Interaural Level Difference (head-shadowing attenuation) applied to the far ear when a source pans off-axis.
+- **Practical Tip:** Reduce to `0.60–0.80` for subtle natural ensembles; push above `1.15` for dramatic hard-panned close-mic effects.
 
 ### 4. ILD Crossover Frequency (`hrtf_ild_xover_hz`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `250.0` to `1800.0` Hz
 - **Default:** `700.0` Hz
-- **Behavior:** Controls **Interaural Level Difference (ILD)** high-frequency head shadowing (`250.0` to `1800.0` `Hz`, default `700.0`). Governs how strongly contralateral frequencies attenuate as the source pans off-axis.
+- **What It Does:** Sets the crossover frequency above which head-shadowing ILD attenuation engages. Frequencies below this point diffract cleanly around the head.
+- **Practical Tip:** Default `700 Hz` matches human acoustics; raising toward `1200 Hz` preserves low-mid body on solo cello or horn tracks.
 
 ### 5. Pinna Notch 1 Center (`hrtf_pinna_n1_freq`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `5500.0` to `9500.0` Hz
 - **Default:** `7600.0` Hz
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`5500.0` to `9500.0` `Hz`, default `7600.0`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Center frequency of the primary outer-ear (pinna) spectral notch, which shifts perceptually with source elevation.
+- **Practical Tip:** Defaults to `7600 Hz`. Sweeping between `6800–8500 Hz` calibrates vertical height perception to your own ears and headphones.
 
 ### 6. Pinna Notch 1 Q-Factor (`hrtf_pinna_n1_q`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `1.0` to `10.0` Q
 - **Default:** `4.2` Q
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`1.0` to `10.0` `Q`, default `4.2`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Bandwidth (Q-factor) of the primary pinna elevation notch. Higher Q produces a surgical, narrow spectral dip; lower Q creates a broader, smoother curve.
+- **Practical Tip:** Keep at `4.2` for realistic height cues; lower to `2.0–3.0` if bright brass or cymbals sound too sharp.
 
 ### 7. Pinna Notch 1 Depth (`hrtf_pinna_n1_depth`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-18.0` to `0.0` dB
 - **Default:** `-8.5` dB
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`-18.0` to `0.0` `dB`, default `-8.5`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Cut depth in dB of the primary pinna elevation notch. Deeper cuts exaggerate front-overhead vs. ear-level contrast.
+- **Practical Tip:** Default `-8.5 dB`. Gentle values (`-4` to `-6 dB`) work well on bright studio monitors/headphones.
 
 ### 8. Pinna Notch 2 Center (`hrtf_pinna_n2_freq`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `9500.0` to `14500.0` Hz
 - **Default:** `11200.0` Hz
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`9500.0` to `14500.0` `Hz`, default `11200.0`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Center frequency of the secondary upper-concha pinna notch (`11200 Hz` default), reinforcing overhead vs. rear-hemisphere discrimination.
+- **Practical Tip:** Most effective on open-back reference headphones with extended treble response.
 
 ### 9. Pinna Notch 2 Q-Factor (`hrtf_pinna_n2_q`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `1.0` to `10.0` Q
 - **Default:** `3.8` Q
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`1.0` to `10.0` `Q`, default `3.8`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Q-factor of the secondary pinna notch, controlling how tightly localized the `11.2 kHz` spectral cue is.
+- **Practical Tip:** Keep near `3.8`; increase slightly if overhead string harmonics feel diffuse.
 
 ### 10. Pinna Notch 2 Depth (`hrtf_pinna_n2_depth`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-18.0` to `0.0` dB
 - **Default:** `-6.0` dB
-- **Behavior:** Tunes the **pinna spectral notch/resonance** (`-18.0` to `0.0` `dB`, default `-6.0`) used by human ears to distinguish overhead elevation (`+El`) from below-ear (`-El`) and front/back placement.
+- **What It Does:** Attenuation depth in dB of the secondary pinna notch.
+- **Practical Tip:** Default `-6.0 dB`. Reduce toward `-2 dB` on dark-voiced headphones.
 
 ### 11. Front/Back Spectral Tilt (`hrtf_fb_tilt_db`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-9.0` to `9.0` dB
 - **Default:** `-3.5` dB
-- **Behavior:** Fine-tunes **Front/Back Spectral Tilt** within `Binaural & HRTF` (`-9.0` to `9.0` `dB`, default `-3.5`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Applies a subtle high-frequency shelf tilt when a source moves behind the listener (`|Azimuth| > 90°`), simulating pinna shadowing from the rear.
+- **Practical Tip:** Default `-3.5 dB` makes rear-stage percussion and FX clearly sit behind your head rather than in front.
 
 ### 12. Elevation High-Shelf Freq (`hrtf_elev_shelf_hz`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `3000.0` to `10000.0` Hz
 - **Default:** `6200.0` Hz
-- **Behavior:** Fine-tunes **Elevation High-Shelf Freq** within `Binaural & HRTF` (`3000.0` to `10000.0` `Hz`, default `6200.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Corner frequency for the elevation brightness shelf that lifts upper harmonics as `+Elevation` increases.
+- **Practical Tip:** Default `4200 Hz` adds natural air when instruments rise overhead.
 
 ### 13. Elevation High-Shelf Gain (`hrtf_elev_shelf_db`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-12.0` to `12.0` dB
 - **Default:** `4.0` dB
-- **Behavior:** Fine-tunes **Elevation High-Shelf Gain** within `Binaural & HRTF` (`-12.0` to `12.0` `dB`, default `4.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Gain in dB of the elevation high-shelf boost at `+90°` overhead.
+- **Practical Tip:** Default `+4.0 dB`; lower to `+2.0 dB` for bright piccolo or glockenspiel parts.
 
 ### 14. Near-Field Proximity Bass (`hrtf_nearfield_boost`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `9.0` dB
 - **Default:** `2.5` dB
-- **Behavior:** Models **near-field proximity** (`0.0` to `9.0` `dB`, default `2.5`) when the source orb moves close to the listener (`< 1.5 m`), boosting warmth and intimate presence.
+- **What It Does:** Adds warm low-frequency proximity lift when a source moves inside the near-field threshold (`< 1.5 m`).
+- **Practical Tip:** Default `+2.5 dB` gives intimate solo strings or vocals realistic chest warmth when brought close.
 
 ### 15. Near-Field Threshold (`hrtf_nearfield_dist`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.3` to `2.0` m
 - **Default:** `0.9` m
-- **Behavior:** Models **near-field proximity** (`0.3` to `2.0` `m`, default `0.9`) when the source orb moves close to the listener (`< 1.5 m`), boosting warmth and intimate presence.
+- **What It Does:** Distance in meters below which the near-field proximity bass curve begins engaging.
+- **Practical Tip:** Default `0.90 m`; increase to `1.4 m` for larger, warmer close-miked sections.
 
 ### 16. Binaural Crossfeed Blend (`hrtf_crossfeed_amt`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `60.0` %
 - **Default:** `12.0` %
-- **Behavior:** Blends controlled left/right **headphone crossfeed** (`0.0` to `60.0` `%`, default `12.0`) to reduce extreme in-head fatigue and simulate speaker-in-room acoustic crosstalk.
+- **What It Does:** Blends a delayed, low-passed copy of each ear into the opposite ear to simulate loudspeaker crosstalk in a room and reduce headphone fatigue.
+- **Practical Tip:** Keep at `0.12` for natural binaural imaging; increase to `0.25–0.35` for long orchestral mixing sessions on headphones.
 
 ### 17. Crossfeed Lowpass Cutoff (`hrtf_crossfeed_lpf`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `400.0` to `2500.0` Hz
 - **Default:** `950.0` Hz
-- **Behavior:** Blends controlled left/right **headphone crossfeed** (`400.0` to `2500.0` `Hz`, default `950.0`) to reduce extreme in-head fatigue and simulate speaker-in-room acoustic crosstalk.
+- **What It Does:** Low-pass cutoff frequency applied to the binaural crossfeed path so only low/mid energy crosses between ears.
+- **Practical Tip:** Default `950 Hz` preserves high-frequency spatial separation while anchoring low-end weight.
 
 ### 18. Diffuse-Field EQ Compensation (`hrtf_diffuse_eq`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `0.0` to `100.0` %
 - **Default:** `35.0` %
-- **Behavior:** Fine-tunes **Diffuse-Field EQ Compensation** within `Binaural & HRTF` (`0.0` to `100.0` `%`, default `35.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Applies a diffuse-field equalization curve to balance binaural tonal coloration on flat-response studio headphones.
+- **Practical Tip:** Enable (`On`) for neutral tonal balance; disable if your headphone calibration plugin already applies diffuse-field EQ.
 
 ### 19. Minimum-Phase HRTF Filter (`hrtf_min_phase`)
 
 - **Type:** Boolean Toggle
 - **Range:** Off (0) / On (1)
 - **Default:** On
-- **Behavior:** Enables or disables **Minimum-Phase HRTF Filter** (`Default: On`). Toggling this off bypasses this processing stage or visual feature with zero-allocation atomic state switching.
+- **What It Does:** Uses minimum-phase filtering for HRTF spectral cues instead of linear-phase, eliminating pre-ringing and keeping real-time latency near zero.
+- **Practical Tip:** Leave `On` for live MuseScore playback and low-latency DAW tracking.
 
 ### 20. Listener Yaw Calibration (`hrtf_yaw_offset`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-45.0` to `45.0` deg
 - **Default:** `0.0` deg
-- **Behavior:** Fine-tunes **Listener Yaw Calibration** within `Binaural & HRTF` (`-45.0` to `45.0` `deg`, default `0.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Rotates the virtual listener's head left/right (`Yaw` in degrees) across the entire spatial stage.
+- **Practical Tip:** Use for head-tracking calibration or subtly shifting the whole orchestra perspective.
 
 ### 21. Listener Pitch Calibration (`hrtf_pitch_offset`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-45.0` to `45.0` deg
 - **Default:** `0.0` deg
-- **Behavior:** Fine-tunes **Listener Pitch Calibration** within `Binaural & HRTF` (`-45.0` to `45.0` `deg`, default `0.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Tilts the virtual listener's head up/down (`Pitch` in degrees).
+- **Practical Tip:** Default `0°`; helpful when calibrating elevated choir or ceiling Ambisonics domes.
 
 ### 22. Listener Roll Calibration (`hrtf_roll_offset`)
 
 - **Type:** Continuous Float Slider
 - **Range:** `-45.0` to `45.0` deg
 - **Default:** `0.0` deg
-- **Behavior:** Fine-tunes **Listener Roll Calibration** within `Binaural & HRTF` (`-45.0` to `45.0` `deg`, default `0.0`). Stored atomically in `AudiophileSettingsLibrary` and persisted in `.aulos` patches and DAW state.
+- **What It Does:** Tilts the virtual listener's head side-to-side (`Roll` in degrees).
+- **Practical Tip:** Keep at `0°` unless matching external head-tracking IMU sensors.
