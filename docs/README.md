@@ -2,7 +2,7 @@
 
 Welcome to the official handbook for **Aulos Workstation 4.4** (VST3 Studio Plugin) and the **Aulos Workstation Companion** (MuseScore QML Plugin).
 
-> **Universal Compatibility:** Aulos Workstation 4.4 is a standard **VST3** plugin that works in **any VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more) as well as **MuseScore Studio 4** on **macOS (Universal Apple Silicon + Intel)**, **Windows (x64)**, and **Linux (`x86_64` & `ARM64` / Chromebook Crostini)**.
+> **Universal Compatibility:** Aulos Workstation 4.4 ships as a standard **VST3** plugin and a native **macOS Audio Unit (`AU`, `auval`-validated)** that works in **Logic Pro**, **GarageBand**, **any VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more), as well as **MuseScore Studio 4** on **macOS (Universal Apple Silicon + Intel)**, **Windows (x64)**, and **Linux (`x86_64` & `ARM64` / Chromebook Crostini)**.
 
 ---
 
@@ -10,7 +10,7 @@ Welcome to the official handbook for **Aulos Workstation 4.4** (VST3 Studio Plug
 
 Aulos Workstation consists of two tightly integrated tools that ship together:
 
-1. **Aulos Workstation 4.4 (`Aulos Workstation.vst3`)**
+1. **Aulos Workstation 4.4 (`Aulos Workstation.vst3` & `Aulos Workstation.component`)**
    - **3D Spatial Engine:** Binaural HRTF and 3rd-Order Ambisonics (`HOA3`, 16-channel ACN/SN3D) spatialization with drawable XY/Z paths, Latch recording, `Bar.Beat` anchors, and `G0/G1/G2/G3` G-Code import/export.
    - **32-Slot Per-Pin Modular VST3 Rack:** Host up to 32 third-party **VST3** plugins in-process (**VST3 hosting only**), wire custom `L`, `R`, `Sidechain`, `MIDI`, and `Mod CV` cables, open native third-party editor windows (`Open UI`), negotiate multi-channel surround buses, and keep parallel paths phase-aligned with **DAG Plugin Delay Compensation (PDC)**.
    - **Modulation Matrix & Drawable MSEG:** 16 any-to-any modulation routes driven by a drawable beat-synced MSEG curve, Tempo LFO, Audio Envelope/Transient followers, MIDI CC/Velocity/PitchBend, hosted FX parameters, and 4 shared cross-track buses (`Bus A–D`).

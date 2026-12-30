@@ -1,13 +1,13 @@
 # 9. Troubleshooting, DAW Notes & FAQ
 
-### Does Aulos Workstation work with any DAW, not just MuseScore?
-Yes. It is a standard **VST3** plugin and works in Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and MuseScore Studio 4.
+### Does Aulos Workstation work with Logic Pro, GarageBand, and other DAWs?
+Yes. On macOS it ships as both a **native Audio Unit (`Aulos Workstation.component`, `aufx / AuWS / Auls`, `auval`-validated)** for **Logic Pro** and **GarageBand** (with `HostCallbacks` beat/tempo sync) and a standard **VST3** plugin for Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and MuseScore Studio 4.
 
 ### Does it work with exotic sample rates (e.g., 88.2 kHz, 96 kHz, 192 kHz)?
 Yes. `setupProcessing()` configures the spatial DSP, envelope followers, and hosted VST3 `ProcessSetup` to the host's exact `sampleRate` dynamically.
 
-### Why should I pick `[VST3] dearVR PRO 2` (or VST3 plugins only)?
-Aulos Workstation supports **VST3 hosting only** (not Audio Units / AU). Separate-component VST3 plugins like `dearVR PRO 2.vst3` are fully supported—including all parameters, native `Open UI` editor windows, surround bus negotiation, and 1024-sample PDC alignment.
+### Why should I pick `[VST3] dearVR PRO 2` (or VST3 plugins only) inside the Node Graph?
+While Aulos Workstation *itself* ships as both a VST3 and a macOS Audio Unit (`.component`), its internal 32-slot Node Graph supports **VST3 hosting only** (not Audio Units / AU). Separate-component VST3 plugins like `dearVR PRO 2.vst3` are fully supported—including all parameters, native `Open UI` editor windows, surround bus negotiation, and 1024-sample PDC alignment.
 
 ### Chromebook Crostini: `Error 62 (NEED_UPDATE)` when opening Terminal
 - ChromeOS has a pending update or `cros-termina` mismatch.

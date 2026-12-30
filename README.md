@@ -1,11 +1,11 @@
 # Aulos Workstation 4.4
 
-**Works with ANY VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more) **as well as MuseScore Studio 4.**
+**Works with ANY VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more), **Logic Pro & GarageBand (native macOS Audio Unit)**, **as well as MuseScore Studio 4.**
 
 **Complete GitBook Handbook:** [aulos-creator-suite.gitbook.io/aulos-creator-suite-docs](https://aulos-creator-suite.gitbook.io/aulos-creator-suite-docs/)
 
 > [!IMPORTANT]
-> **Universal VST3 Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.4** is a standard **VST3 plugin** that drops into **any DAW or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular VST3 node router (VST3 hosting only), cross-track Bus A–D sidechaining, drawable MSEG automation, and a local ONNX studio assistant.
+> **Universal VST3 & Audio Unit Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.4** is a standard **VST3** and **macOS Audio Unit (`AU`)** plugin that drops into **any DAW, Logic Pro, GarageBand, or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular VST3 node router (VST3 hosting only), cross-track Bus A–D sidechaining, drawable MSEG automation, and a local ONNX studio assistant.
 
 ### Official Trailer (1080p)
 
@@ -38,10 +38,10 @@ To get full **MuseScore automation** (volume/gain swells, pan/3D movement, track
 
 ## 2. How Aulos Workstation Solves It
 
-Aulos Workstation 4.4 embeds a complete, self-contained **desktop studio workspace** inside a single `.vst3` plugin insert:
+Aulos Workstation 4.4 embeds a complete, self-contained **desktop studio workspace** inside a single `.vst3` or `.component` (AU) plugin insert:
 
-- **Timecode-Locked 3D Spatializer (`BinauralDSP` + `HOA3`):** Reads MuseScore's `ProcessContext` (`tempo`, `projectTimeMusic`, `timeSigNumerator/Denominator`) to lock 3D paths, LFOs, and MSEGs directly to your score's **Bar.Beat** grid—with constant-speed arc-length retiming between pinned anchors.
-- **Topological Per-Pin Audio Graph (`ModularFXRack`):** Hosts up to **32 simultaneous AU (macOS) and VST3 plugins** with individual `L`, `R`, `SC` (Sidechain), `MIDI`, and `CV` pins, multi-cable summing/splitting, equal-power Wet/Dry mixing, Gain, Solo, and cycle-guarded topological execution.
+- **Timecode-Locked 3D Spatializer (`BinauralDSP` + `HOA3`):** Reads MuseScore's `ProcessContext` (`tempo`, `projectTimeMusic`, `timeSigNumerator/Denominator`) or Logic Pro's `HostCallbacks` to lock 3D paths, LFOs, and MSEGs directly to your score's **Bar.Beat** grid—with constant-speed arc-length retiming between pinned anchors.
+- **Topological Per-Pin Audio Graph (`ModularFXRack`):** Hosts up to **32 simultaneous VST3 plugins** (VST3 hosting only) with individual `L`, `R`, `SC` (Sidechain), `MIDI`, and `CV` pins, multi-cable summing/splitting, equal-power Wet/Dry mixing, Gain, Solo, and cycle-guarded topological execution.
 - **In-Process Cross-Track Bus (`SharedCrossTrackBus A–D`):** Because MuseScore loads all VST3 instances in the same process, any `Aulos Workstation` instance can publish audio + envelope peaks to lock-free `Bus A–D` so another track's `Aulos Workstation` instance can receive it for true inter-track sidechain ducking or aux processing.
 - **Local INT8 ONNX Intent & Slot Engine (`IntentEngine`):** A compact **472.7 KB** INT8-quantized Transformer encoder runs locally via **ONNX Runtime** (`< 1 ms` CPU inference, strictly off the audio thread) to turn natural commands in the Home **Spotlight** bar into structured actions, paired with a live fuzzy parameter resolver that inspects whatever third-party plugins you have loaded.
 - **Self-Contained State (`AUT4` & `.aulos`):** Saves your 3D keyframes, 32 FX slots + their normalized knob values, per-pin cables, 16 modulation routes, custom MSEG curve, Bus A–D routing, and all 142 audiophile settings directly inside your `.mscz` score—or exports them as portable `.aulos` patch files.
@@ -56,7 +56,9 @@ Download the latest release from [**Releases (`v4.4.0`)**](https://github.com/ha
 
 | Platform | Package | Where to Install |
 | :--- | :--- | :--- |
-| **macOS (`Universal: arm64 + x86_64`)** | `Aulos-Workstation-4.4-macOS-Universal.vst3.zip` | Unzip to `~/Library/Audio/Plug-Ins/VST3/Aulos Workstation.vst3` |
+| **macOS (`Universal: arm64 + x86_64`, VST3 + AU)** | `Aulos-Workstation-4.4-macOS-Universal.dmg` | Drag `Aulos Workstation.vst3` → `VST3`, `Aulos Workstation.component` → `Components` (Logic Pro / GarageBand) |
+| **macOS (`Universal: arm64 + x86_64`, VST3)** | `Aulos-Workstation-4.4-macOS-Universal.vst3.zip` | Unzip to `~/Library/Audio/Plug-Ins/VST3/Aulos Workstation.vst3` |
+| **macOS (`Universal: arm64 + x86_64`, AU)** | `Aulos-Workstation-4.4-macOS-Universal.component.zip` | Unzip to `~/Library/Audio/Plug-Ins/Components/Aulos Workstation.component` |
 | **Windows (`x86_64`, Beta)** | `Aulos-Workstation-4.4-Windows-Setup.exe` | Run installer → `C:\Program Files\Common Files\VST3\Aulos Workstation.vst3` |
 | **Windows (`x86_64` Portable, Beta)** | `Aulos-Workstation-4.4-Windows-x64.vst3.zip` | Unzip to `C:\Program Files\Common Files\VST3\Aulos Workstation.vst3` |
 | **Linux (`x86_64`, Beta)** | `Aulos-Workstation-4.4-Linux-x86_64.vst3.tar.gz` | Extract to `~/.vst3/Aulos Workstation.vst3` |
@@ -64,9 +66,9 @@ Download the latest release from [**Releases (`v4.4.0`)**](https://github.com/ha
 
 > **macOS Gatekeeper Note:** The macOS build is ad-hoc signed. If macOS blocks or warns on first load, run:
 > ```bash
-> xattr -cr ~/Library/Audio/Plug-Ins/VST3/Aulos Workstation.vst3
+> xattr -cr ~/Library/Audio/Plug-Ins/VST3/"Aulos Workstation.vst3" ~/Library/Audio/Plug-Ins/Components/"Aulos Workstation.component"
 > ```
-> Then open **any VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, etc.) or **MuseScore Studio 4**, and insert **Spatial → Aulos Workstation 4.4** on any track or bus.
+> Then open **Logic Pro / GarageBand** (**Audio Units → Aulos → Aulos Workstation**), **any VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, etc.), or **MuseScore Studio 4**, and insert **Aulos Workstation** on any track or bus.
 
 ---
 
