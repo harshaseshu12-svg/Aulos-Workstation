@@ -25,5 +25,6 @@ Aulos Workstation consists of two tightly integrated tools that ship together:
 ## License & Official Links
 
 - **License:** Freeware (free for personal and commercial use; proprietary closed-source).
+- **Online Handbook (GitBook):** [aulos-creator-suite.gitbook.io/aulos-creator-suite-docs](https://aulos-creator-suite.gitbook.io/aulos-creator-suite-docs/)
 - **Public Releases & Trailer:** [github.com/harshaseshu12-svg/Aulos-Workstation](https://github.com/harshaseshu12-svg/Aulos-Workstation/releases/tag/v4.4.0)
 - **MuseScore Discussion Thread:** [musescore.org/en/node/397948](https://musescore.org/en/node/397948)

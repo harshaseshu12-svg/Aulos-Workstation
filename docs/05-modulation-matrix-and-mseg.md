@@ -1,6 +1,12 @@
 # 5. Modulation Matrix, MSEG & Cross-Track Bus A–D
 
-The **Mod Matrix** brings full DAW-style parameter automation to MuseScore Studio 4 and any VST3 host—with up to **16 simultaneous any-to-any modulation routes**.
+The **Mod Matrix** brings full DAW-style **MuseScore automation** to MuseScore Studio 4 and any VST3 host—with up to **16 simultaneous any-to-any modulation routes**.
+
+## How to Get Audio Automation Entirely Within MuseScore
+
+1. Insert **Aulos Workstation 4.4** on any track in MuseScore's Mixer.
+2. Open **Mod Matrix**, shape your beat-synced **MSEG automation curve** (or select **Tempo LFO**, **Audio Env**, **MIDI CC**, or **Bus A–D Env**), and bind it to spatial parameters or any hosted VST3 plugin knob.
+3. Optionally run **Aulos Workstation Companion (QML)** to turn your score's `pp–fff` dynamics and rehearsal marks into MSEG curves and `Bar.Beat` anchors automatically.
 
 ---
 
