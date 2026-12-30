@@ -32,7 +32,24 @@ The **3D Stage** lets you place any track or mix bus anywhere in 3D space around
 
 ## G-Code Trajectory Import & Export (`G0`–`G3`)
 
-Aulos Workstation natively parses and exports standard 3D CNC G-Code motion paths as spatial trajectories:
-- Supported commands: `G0` (rapid), `G1` (linear move), `G2` (clockwise arc with `I`/`J`), `G3` (counter-clockwise arc with `I`/`J`), `G90`/`G91` (absolute/relative), and `G20`/`G21` (inches/mm).
-- **`Load G-Code`** / **`G-Code+`**: Loads `.gcode` / `.nc` / `.txt` files, normalizes bounding volume around the listener, and populates keyframes.
+Aulos Workstation natively parses and exports standard 3D CNC G-Code motion paths as spatial trajectories (`ParseGCodeToKeyframes` / `ExportKeyframesToGCode`):
+
+| Command | Meaning in Aulos Workstation | Notes |
+| :--- | :--- | :--- |
+| `G0` | Rapid linear move | Moves directly to `(X, Y, Z)` |
+| `G1` | Linear interpolated move | Smooth straight-line spatial pan |
+| `G2` | Clockwise arc (`I`, `J`) | Subdivided into smooth arc segments around `(X+I, Y+J)` |
+| `G3` | Counter-clockwise arc (`I`, `J`) | Subdivided into smooth arc segments around `(X+I, Y+J)` |
+| `G90` / `G91` | Absolute / Relative mode | Switches coordinate interpretation |
+| `G20` / `G21` | Inches / Millimeters | Scales units (`25.4x` vs `1.0x`) before normalizing |
+
+- **`Load G-Code`** / **`G-Code+`**: Loads `.gcode` / `.nc` / `.txt` files, strips `;` and `(...)` comments, normalizes the bounding volume around the listener (`max_radius_m = 5.0 m`), and populates keyframes.
 - **`Save G-Code`** / **`Save G`**: Exports your current spatial path as a portable `.gcode` file.
+
+---
+
+## Coordinate System Reference
+
+- **Azimuth (`-180°` to `+180°`):** `0°` = directly in front, `-90°` = hard left, `+90°` = hard right, `±180°` = directly behind.
+- **Elevation (`-90°` to `+90°`):** `0°` = ear level, `+90°` = directly overhead, `-90°` = directly underneath.
+- **Distance (`0.5 m` to `10.0 m`):** Controls air absorption, inverse-square attenuation, near-field proximity bass (`< 1.5 m`), and direct-to-reverberant ratio.

@@ -32,6 +32,42 @@ In MuseScore Studio 4, open **Plugins → Aulos Workstation Companion** (after e
 
 ---
 
+## Default Symphonic Orchestra Seating Table
+
+When **Symphonic Orchestra** is selected, `classifyByPreset()` assigns each matched instrument staff the following defaults:
+
+| Instrument Match | Azimuth | Elevation | Distance | Spread | Room | Bus Suggestion |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Violin 1` / `Violins I` | `-42°` | `+4°` | `2.2 m` | `34%` | `0.35` | — |
+| `Violin 2` / `Violins II` | `-22°` | `+4°` | `2.3 m` | `32%` | `0.35` | — |
+| `Viola` | `+12°` | `+3°` | `2.4 m` | `28%` | `0.35` | — |
+| `Cello` / `Violoncello` | `+38°` | `0°` | `2.3 m` | `26%` | `0.38` | — |
+| `Contrabass` / `Double Bass` | `+52°` | `-4°` | `2.8 m` | `20%` | `0.32` | — |
+| `Flute` / `Piccolo` | `-16°` | `+10°` | `3.0 m` | `22%` | `0.42` | — |
+| `Oboe` / `Clarinet` / `Bassoon` | `+14°` | `+8°` | `3.1 m` | `22%` | `0.42` | — |
+| `Horn` | `-28°` | `+14°` | `4.2 m` | `30%` | `0.48` | — |
+| `Trumpet` / `Trombone` / `Tuba` | `+28°` | `+14°` | `4.2 m` | `30%` | `0.48` | — |
+| `Timpani` / `Perc` / `Drum` | `0°` | `+12°` | `4.6 m` | `38%` | `0.45` | `Send → Bus A` |
+| `Choir` / `Soprano` / `Alto` / `Tenor` / `Vocal` | `0°` | `+28°` | `2.6 m` | `48%` | `0.50` | `Recv ← Bus A` |
+
+---
+
+## Score Dynamic (`pp–fff`) to MSEG Mapping
+
+When scanning `Segment.ChordRest` annotations, `Element.DYNAMIC` markings map to normalized MSEG curve points (`0.0–1.0`):
+
+| Dynamic Marking | MSEG Y Value |
+| :--- | :--- |
+| `pp` | `0.22` |
+| `p` | `0.32` |
+| `mp` | `0.48` |
+| `mf` | `0.60` |
+| `f` | `0.72` |
+| `ff` | `0.85` |
+| `fff` | `0.95` |
+
+---
+
 ## Syncing to Your VST3 Instances
 
 1. Click **`Sync to VST3`** in the QML Companion.

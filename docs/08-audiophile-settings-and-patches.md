@@ -1,24 +1,32 @@
 # 8. 142 Audiophile Settings & `.aulos` Patches
 
-The **Settings** workspace exposes **142 fine-grained DSP, acoustic, modulation, export, and UI calibration parameters** (`AudiophileSettingsLibrary`).
+The **Settings** workspace exposes **142 fine-grained DSP, acoustic, HOA3, modulation, hosting, and UI calibration parameters** (`AudiophileSettingsLibrary`). Every parameter is stored atomically (`std::atomic<float>`), updates in real time without audio dropouts, and persists inside both DAW project state and portable `.aulos` patch files.
 
 ---
 
-## Settings Categories
+## Browse All 142 Settings by Category
 
-Use the category filter buttons or the search bar at the top of **Settings** to filter by:
-- **Binaural & HRTF:** Head radius (ITD model), ITD delay scale, ILD crossover frequency, ILD head shadow depth, diffuse-field EQ compensation, minimum-phase HRTF filter, pinna notch 1 & 2 (center, depth, Q-factor), front/back spectral tilt, near-field proximity bass & threshold, binaural crossfeed blend & lowpass cutoff.
-- **Room & Reverb:** Early reflection density, damping, room size, and directional tail characteristics.
-- **Timecode & Mod:** Envelope attack/release/curve, MSEG segment curvature, LFO smoothing.
-- **Output & Export:** Sample-rate handling, HOA3 normalization/export parameters, limiter/headroom controls.
-- **UI & Stage:** 3D Source Orb glow radius, 3D stage grid subdivisions, and visual preferences.
-
-Click **`Reset All Defaults`** at any time to restore factory values.
+| Category | Count | Reference Page |
+| :--- | :--- | :--- |
+| **Binaural & HRTF** | 22 | [8.1 Binaural & HRTF](settings-binaural-hrtf.md) |
+| **Room & Reflections** | 22 | [8.2 Room & Reflections](settings-room-reflections.md) |
+| **HOA3 & Eclipsa** | 20 | [8.3 HOA3 & Eclipsa](settings-hoa3-eclipsa.md) |
+| **DSP & Precision** | 22 | [8.4 DSP & Precision](settings-dsp-precision.md) |
+| **Modular Host** | 20 | [8.5 Modular Host](settings-modular-host.md) |
+| **Timecode & Mod** | 18 | [8.6 Timecode & Mod](settings-timecode-mod.md) |
+| **Creator UI** | 18 | [8.7 Creator UI](settings-creator-ui.md) |
 
 ---
 
 ## Portable `.aulos` Patches
 
 Save and share complete studio setups across **macOS, Windows, and Linux** using `.aulos` patch files (`SavePatchToFile` / `LoadPatchFromFile`):
-- Captures spatial coordinates, path keyframes & `Bar.Beat` anchors, MSEG curve breakpoints, Mod Matrix routes, Bus A–D assignments, Audiophile Settings, and hosted VST3 slot assignments.
+- Captures:
+  - Spatial coordinates (`Azimuth`, `Elevation`, `Distance`, `Stereo Width`, `Room Reflections`)
+  - Trajectory keyframes & pinned `Bar.Beat` anchors
+  - MSEG curve breakpoints, `MSEG Beats`, `LFO Beats`, `LFO Shape`
+  - All 16 Mod Matrix routes (`enabled`, `src`, `dst`, `min`, `max`, `invert`)
+  - Cross-Track `Bus A–D` send/receive assignments
+  - All 142 Audiophile Settings
+  - Hosted VST3 plugin slot assignments, `Active` / `Solo` / `Wet/Dry` / `Gain`, and per-pin graph cables
 - Click **`Save Patch`** or **`Load Patch`** from the **Home** Quick Actions bar.
