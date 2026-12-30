@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Aulos Workstation 4.4 Handbook
+  structure:
+    - type: space
+      key: aulos-handbook
+      title: Aulos Workstation 4.4 Handbook
+      path: handbook
+      default: true
+      content:
+        directory: ./docs
