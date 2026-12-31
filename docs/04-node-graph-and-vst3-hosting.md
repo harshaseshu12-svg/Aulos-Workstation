@@ -26,6 +26,9 @@ Every Aulos Workstation instance owns an independent, lock-free-evaluated audio/
 
 Multiple cables can **sum** into any input pin (with optional `host_sum_comp_db` headroom compensation) or **split** out of any output pin to feed parallel processing chains.
 
+### One-Click FX Chain Freeze (`Freeze FX`)
+Click **`Freeze FX`** in the Node Graph toolbar to capture the rendered stereo output of your active 32-slot VST3 chain into RAM (`Capturing`), then click **`Lock Frozen`** to switch to **0% FX CPU Frozen Playback** (bypassing heavy synths/reverbs while playing back the captured audio). Click **`Unfreeze FX`** at any time to return to live processing.
+
 ---
 
 ## 2. Topological Execution & Cycle Guard

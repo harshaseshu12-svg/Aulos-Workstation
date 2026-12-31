@@ -1,11 +1,11 @@
-# Aulos Workstation 4.4
+# Aulos Workstation 4.5
 
 **Works with ANY VST3-compatible DAW** (Reaper, Ableton Live, Cubase, Nuendo, FL Studio, Studio One, Bitwig, Ardour, and more), **Logic Pro & GarageBand (native macOS Audio Unit)**, **as well as MuseScore Studio 4.**
 
 **Complete GitBook Handbook:** [aulos-creator-suite.gitbook.io/aulos-creator-suite-docs](https://aulos-creator-suite.gitbook.io/aulos-creator-suite-docs/)
 
 > [!IMPORTANT]
-> **Universal VST3 & Audio Unit Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.4** is a standard **VST3** and **macOS Audio Unit (`AU`)** plugin that drops into **any DAW, Logic Pro, GarageBand, or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular VST3 node router (VST3 hosting only), cross-track Bus A–D sidechaining, drawable MSEG automation, and a local ONNX studio assistant.
+> **Universal VST3 & Audio Unit Compatibility:** Although originally inspired by MuseScore Studio 4's workflow gaps, **Aulos Workstation 4.5** is a standard **VST3** and **macOS Audio Unit (`AU`)** plugin that drops into **any DAW, Logic Pro, GarageBand, or VST3 host** on macOS, Windows, and Linux—giving every DAW 3D Binaural & 3rd-Order Ambisonics (HOA3 / Eclipsa IAMF) spatialization, a 32-slot per-pin modular VST3 node router (VST3 hosting only) with **One-Click FX Freeze**, cross-track Bus A–D sidechaining, **Score Timeline (`Bar 1..N`)** & drawable MSEG automation, and a local ONNX studio assistant.
 
 ### Official Trailer (1080p)
 
@@ -38,7 +38,7 @@ To get full **MuseScore automation** (volume/gain swells, pan/3D movement, track
 
 ## 2. How Aulos Workstation Solves It
 
-Aulos Workstation 4.4 embeds a complete, self-contained **desktop studio workspace** inside a single `.vst3` or `.component` (AU) plugin insert:
+Aulos Workstation 4.5 embeds a complete, self-contained **desktop studio workspace** inside a single `.vst3` or `.component` (AU) plugin insert:
 
 - **Timecode-Locked 3D Spatializer (`BinauralDSP` + `HOA3` + `MagLS`):** Reads MuseScore's `ProcessContext` (`tempo`, `projectTimeMusic`, `timeSigNumerator/Denominator`) or Logic Pro's `HostCallbacks` to lock 3D paths, LFOs, and MSEGs directly to your score's **Bar.Beat** grid—with custom **`.sofa` / `.wav` HRIR loading**, **MagLS** dual-band binaural decoding, and **10 AutoEq / Harman headphone calibration curves**.
 - **ITU-R BS.1770-4 Loudness & Phase Scopes:** Live **Short-Term / Integrated LUFS**, **LRA**, **4× oversampled True Peak (`dBTP`)**, **Phase Correlation**, and a real-time **Goniometer** scope built into the studio meter bar.
@@ -53,13 +53,13 @@ Aulos Workstation 4.4 embeds a complete, self-contained **desktop studio workspa
 
 ### Installation
 
-Download the latest release from [**Releases (`v4.4.0`)**](https://github.com/harshaseshu12-svg/Aulos-Workstation/releases/tag/v4.4.0):
+Download the latest release from [**Releases (`v4.5.0`)**](https://github.com/harshaseshu12-svg/Aulos-Workstation/releases/tag/v4.5.0):
 
 | Platform | Package | Where to Install |
 | :--- | :--- | :--- |
-| **macOS (`Universal: arm64 + x86_64`, VST3 + AU)** | `Aulos-Workstation-4.4-macOS-Universal.dmg` | Drag `Aulos Workstation.vst3` → `VST3`, `Aulos Workstation.component` → `Components` (Logic Pro / GarageBand) |
-| **macOS (`Universal: arm64 + x86_64`, VST3)** | `Aulos-Workstation-4.4-macOS-Universal.vst3.zip` | Unzip to `~/Library/Audio/Plug-Ins/VST3/Aulos Workstation.vst3` |
-| **macOS (`Universal: arm64 + x86_64`, AU)** | `Aulos-Workstation-4.4-macOS-Universal.component.zip` | Unzip to `~/Library/Audio/Plug-Ins/Components/Aulos Workstation.component` |
+| **macOS (`Universal: arm64 + x86_64`, VST3 + AU)** | `Aulos-Workstation-4.5-macOS-Universal.dmg` | Drag `Aulos Workstation.vst3` → `VST3`, `Aulos Workstation.component` → `Components` (Logic Pro / GarageBand) |
+| **macOS (`Universal: arm64 + x86_64`, VST3)** | `Aulos-Workstation-4.5-macOS-Universal.vst3.zip` | Unzip to `~/Library/Audio/Plug-Ins/VST3/Aulos Workstation.vst3` |
+| **macOS (`Universal: arm64 + x86_64`, AU)** | `Aulos-Workstation-4.5-macOS-Universal.component.zip` | Unzip to `~/Library/Audio/Plug-Ins/Components/Aulos Workstation.component` |
 | **Windows (`x86_64`, Beta)** | `Aulos-Workstation-4.4-Windows-Setup.exe` | Run installer → `C:\Program Files\Common Files\VST3\Aulos Workstation.vst3` |
 | **Windows (`x86_64` Portable, Beta)** | `Aulos-Workstation-4.4-Windows-x64.vst3.zip` | Unzip to `C:\Program Files\Common Files\VST3\Aulos Workstation.vst3` |
 | **Linux (`x86_64`, Beta)** | `Aulos-Workstation-4.4-Linux-x86_64.vst3.tar.gz` | Extract to `~/.vst3/Aulos Workstation.vst3` |

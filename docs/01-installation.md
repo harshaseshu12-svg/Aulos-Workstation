@@ -1,20 +1,20 @@
 # 1. Installation & First-Time Setup
 
-Download the latest installers for your operating system from the [v4.4.0 Releases Page](https://github.com/harshaseshu12-svg/Aulos-Workstation/releases/tag/v4.4.0).
+Download the latest installers for your operating system from the [v4.5.0 Releases Page](https://github.com/harshaseshu12-svg/Aulos-Workstation/releases/tag/v4.5.0).
 
 ---
 
 ## macOS (Universal: Apple Silicon `arm64` + Intel `x86_64`)
 
 ### Option A: `.dmg` Installer (Recommended)
-1. Download **`Aulos-Workstation-4.4-macOS-Universal.dmg`**.
+1. Download **`Aulos-Workstation-4.5-macOS-Universal.dmg`**.
 2. Open the `.dmg` and drag:
    - **`Aulos Workstation.vst3`** → **`VST3`** (`/Library/Audio/Plug-Ins/VST3` or `~/Library/Audio/Plug-Ins/VST3`) for MuseScore Studio 4, Reaper, Ableton Live, Cubase, etc.
    - **`Aulos Workstation.component`** → **`Components`** (`/Library/Audio/Plug-Ins/Components` or `~/Library/Audio/Plug-Ins/Components`) for **Logic Pro** and **GarageBand** (`Audio Units → Aulos → Aulos Workstation`).
 3. To install the QML Companion, copy **`AulosWorkstationCompanion.qml`** into `~/Documents/MuseScore4/Plugins/`.
 
 ### Option B: `.zip` Archives
-1. Download **`Aulos-Workstation-4.4-macOS-Universal.vst3.zip`** and/or **`Aulos-Workstation-4.4-macOS-Universal.component.zip`** and extract them.
+1. Download **`Aulos-Workstation-4.5-macOS-Universal.vst3.zip`** and/or **`Aulos-Workstation-4.5-macOS-Universal.component.zip`** and extract them.
 2. Move `Aulos Workstation.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `Aulos Workstation.component` to `~/Library/Audio/Plug-Ins/Components/`.
 
 > **Gatekeeper Note:** If macOS blocks an unsigned/ad-hoc bundle on first scan, run:

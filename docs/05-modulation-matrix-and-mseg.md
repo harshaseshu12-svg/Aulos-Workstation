@@ -4,15 +4,17 @@ The **Mod Matrix** brings full DAW-style **MuseScore automation** to MuseScore S
 
 ## How to Get Audio Automation Entirely Within MuseScore
 
-1. Insert **Aulos Workstation 4.4** onto any track's Audio FX slot in MuseScore's Mixer.
-2. Open **Mod Matrix**, shape your beat-synced **MSEG automation curve** (or select **Tempo LFO**, **Audio Env**, **MIDI CC**, or **Bus A–D Env**), and bind it to spatial parameters (`Azimuth`, `Elevation`, `Distance`, `Spread`, `Room`) or any hosted VST3 plugin knob.
+1. Insert **Aulos Workstation 4.5** onto any track's Audio FX slot in MuseScore's Mixer.
+2. Open **Mod Matrix**, shape your beat-synced **MSEG automation curve** or switch to **`Mode: Score Timeline`** (`Bar 1..N`, `16–256 Bars` non-looping full-score automation), and bind it (or **Tempo LFO**, **Audio Env**, **MIDI CC**, **Bus A–D Env**) to spatial parameters (`Azimuth`, `Elevation`, `Distance`, `Spread`, `Room`) or any hosted VST3 plugin knob.
 3. Optionally run **Aulos Workstation Companion (QML)** to convert your score's `pp–fff` dynamics and rehearsal marks into MSEG curves and `Bar.Beat` anchors automatically.
 
 ---
 
-## 1. Drawable MSEG Curve Editor
+## 1. Drawable MSEG & Score Timeline (`Bar 1..N`) Editor
 
-At the top of **Mod Matrix** is a beat-synced **Multi-Segment Envelope Generator (MSEG)** grid:
+At the top of **Mod Matrix** is a dual-mode drawable automation curve editor:
+- **Mode: Loop MSEG:** Cycles across `0.25` to `16.0` quarter notes (**`MSEG Beats`**).
+- **Mode: Score Timeline (`Bar 1..N`):** Maps non-looping automation across `16`, `32`, `64`, `128`, or `256` bars synced directly to your score's `Bar.Beat` position (select **`Score Timeline (Bar 1..N)`** as the Mod Matrix source).
 - **Left-click empty grid:** Inserts a new breakpoint `(beat_phase, value)`.
 - **Drag any breakpoint dot:** Shapes the curve smoothly across `0.25` to `16.0` quarter notes (**`MSEG Beats`**).
 - **Right-click a breakpoint:** Removes it (the two endpoints remain anchored).
