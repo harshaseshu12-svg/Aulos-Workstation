@@ -56,7 +56,7 @@ At the top of **Mod Matrix** is a dual-mode drawable automation curve editor:
 
 Click **`+ Add Mod Route`** to reveal additional rows (up to `kNumModRoutes = 16`):
 - **`En`:** Enables or mutes the route.
-- **`Source` & `Target`:** Selects the modulation source and destination (`3D Azimuth`, `3D Elevation`, `3D Distance`, `3D Spread`, `3D Room`, or hosted FX parameters).
+- **`Source` & `Target`:** Selects the modulation source and destination (`3D Azimuth`, `3D Elevation`, `3D Distance`, `3D Spread`, `3D Room`, **`MIDI CC1 (Mod Wheel)`**, **`MIDI CC11 (Expression)`**, or hosted FX parameters).
 - **`Min` & `Max` (`0.00–1.00`):** Maps the `0..1` source range onto a custom output range (for example, `Min 0.30`, `Max 0.70` keeps panning subtle).
 - **`Inv`:** Flips polarity (`1.0 - val`), essential for sidechain ducking.
 - **Live Meter:** Shows the real-time modulated value each block.
@@ -72,3 +72,9 @@ Click **`+ Add Mod Route`** to reveal additional rows (up to `kNumModRoutes = 16
 2. On the **Strings** track's Aulos Workstation instance, go to **Mod Matrix** and click **`+ Add Mod Route`**.
 3. Set **Source** to **`Bus A Env`**, check **`Inv`** (Invert), set **Min** = `0.35`, **Max** = `1.00`, and **Target** to **`3D Distance`** (or a hosted compressor/gain parameter).
 4. Whenever Timpani plays, `Bus A Env` rises and pushes/ducks Strings cleanly in time with the score!
+
+---
+
+## 5. MIDI CC1/CC11 Expression & Keyswitch Injector (Sample Libraries)
+
+Click **`MIDI CC1/CC11 + Keyswitch...`** in **Settings** (or route any Mod Matrix curve directly to **`MIDI CC1`** / **`MIDI CC11`**) to drive hosted **Kontakt, BBCSO, SINE, or Opus** instruments inside the Node Graph from your **Score Timeline**, **MSEG**, **Tempo LFO**, or **Audio Envelope**—plus send a momentary **Keyswitch MIDI Note** (`0–127`, e.g., `24 = C1`) to switch articulations.

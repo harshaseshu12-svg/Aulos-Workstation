@@ -19,6 +19,12 @@ MuseScore Studio 4's internal mixer routes stereo (`2ch`) audio through each tra
    - Click **`Export Eclipsa`** (on **Home** or **3D Stage**) and choose an output `.wav` path.
    - `ExportEclipsaHOA3FromMono()` encodes the entire captured performance along your time-aligned 3D trajectory into 16-channel 3rd-Order Ambisonics.
 
+### One-Click Bus A–D Multi-Stem WAV Export
+To bounce separate orchestral stems (e.g., Strings, Brass, Woodwinds, Percussion) in a single pass:
+1. Assign each section's Aulos Workstation instance to **`Send → Bus A / B / C / D`** in the **Node Graph** (or QML Companion).
+2. In **Settings**, click **`Capture Stems (Bus A-D)`** so it shows `Capturing Stems (On)`, and play your score.
+3. Click **`Export Bus A-D Stems...`** and pick an output folder to write `BusA_Stem.wav`–`BusD_Stem.wav` (32-bit IEEE float stereo WAVs).
+
 ---
 
 ## 2. Output File Formats (`ACN` / `SN3D` + `.eclipsa_iamf.json`)
