@@ -78,3 +78,12 @@ Click **`+ Add Mod Route`** to reveal additional rows (up to `kNumModRoutes = 16
 ## 5. MIDI CC1/CC11 Expression & Keyswitch Injector (Sample Libraries)
 
 Click **`MIDI CC1/CC11 + Keyswitch...`** in **Settings** (or route any Mod Matrix curve directly to **`MIDI CC1`** / **`MIDI CC11`**) to drive hosted **Kontakt, BBCSO, SINE, or Opus** instruments inside the Node Graph from your **Score Timeline**, **MSEG**, **Tempo LFO**, or **Audio Envelope**—plus send a momentary **Keyswitch MIDI Note** (`0–127`, e.g., `24 = C1`) to switch articulations.
+
+---
+
+## 6. Mod Formula (Allocation-Free Block-Rate Scripting VM)
+
+Select **`Mod Formula`** as any Mod Matrix source and click **`Formula...`** in **Mod Matrix** to write custom mathematical modulation curves (compiled to RPN bytecode off the audio thread with zero allocations/GC):
+- **Variables:** `beat`, `bar`, `t`, `env`, `lfo`, `mseg`, `az`, `el`, `dist`, `pi`, `tau`
+- **Functions:** `sin`, `cos`, `abs`, `sqrt`, `floor`, `min`, `max`, `fmod`, `clamp`, `step`
+- **Example:** `0.5 + 0.5 * sin(beat * pi * 0.5)` (outputs `[0..1]`)
