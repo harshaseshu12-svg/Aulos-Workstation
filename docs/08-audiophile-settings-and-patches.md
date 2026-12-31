@@ -1,6 +1,6 @@
-# 8. 142 Audiophile Settings & `.aulos` Patches
+# 8. 147 Audiophile Settings & `.aulos` Patches
 
-The **Settings** workspace exposes **142 fine-grained DSP, acoustic, HOA3, modulation, hosting, and UI calibration parameters** (`AudiophileSettingsLibrary`). Every parameter is stored atomically (`std::atomic<float>`), updates in real time without audio dropouts, and persists inside both DAW project state and portable `.aulos` patch files.
+The **Settings** workspace exposes **147 fine-grained DSP, acoustic, HOA3, MagLS, SOFA HRIR, headphone calibration, modulation, hosting, and UI parameters** (`AudiophileSettingsLibrary`). Every parameter is stored atomically (`std::atomic<float>`), updates in real time without audio dropouts, and persists inside both DAW project state and portable `.aulos` patch files.
 
 ---
 
@@ -8,7 +8,7 @@ The **Settings** workspace exposes **142 fine-grained DSP, acoustic, HOA3, modul
 
 | Category | Count | Reference Page |
 | :--- | :--- | :--- |
-| **Binaural & HRTF** | 22 | [8.1 Binaural & HRTF](settings-binaural-hrtf.md) |
+| **Binaural & HRTF** | 27 | [8.1 Binaural & HRTF](settings-binaural-hrtf.md) |
 | **Room & Reflections** | 22 | [8.2 Room & Reflections](settings-room-reflections.md) |
 | **HOA3 & Eclipsa** | 20 | [8.3 HOA3 & Eclipsa](settings-hoa3-eclipsa.md) |
 | **DSP & Precision** | 22 | [8.4 DSP & Precision](settings-dsp-precision.md) |

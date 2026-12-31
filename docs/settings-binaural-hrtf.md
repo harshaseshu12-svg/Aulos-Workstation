@@ -1,4 +1,4 @@
-# 8.1 Binaural & HRTF (22 Settings)
+# 8.1 Binaural & HRTF (27 Settings)
 
 Controls the head-related transfer function (HRTF) acoustic model: interaural time difference (ITD), head-shadowing interaural level difference (ILD), pinna elevation notches, front/back spectral tilt, near-field proximity bass, and headphone crossfeed.
 
@@ -28,6 +28,11 @@ Controls the head-related transfer function (HRTF) acoustic model: interaural ti
 | 20 | **Listener Yaw Calibration** | `hrtf_yaw_offset` | Slider | `-45.0` .. `45.0` | `0.0` | deg |
 | 21 | **Listener Pitch Calibration** | `hrtf_pitch_offset` | Slider | `-45.0` .. `45.0` | `0.0` | deg |
 | 22 | **Listener Roll Calibration** | `hrtf_roll_offset` | Slider | `-45.0` .. `45.0` | `0.0` | deg |
+| 23 | **Use Custom .sofa/.wav HRIR** | `hrtf_sofa_enable` | Toggle | Off / On | Off | — |
+| 24 | **MagLS Dual-Band Binaural Decode** | `hoa_magls_enable` | Toggle | Off / On | On | — |
+| 25 | **MagLS Phase Crossover** | `hoa_magls_xover_hz` | Slider | `800.0` .. `3500.0` | `1800.0` | Hz |
+| 26 | **Headphone Target Curve (0-9)** | `hp_cal_profile` | Slider | `0.0` .. `9.0` | `0.0` | idx |
+| 27 | **Headphone EQ Compensation** | `hp_cal_strength` | Slider | `0.0` .. `100.0` | `100.0` | % |
 
 ---
 
@@ -208,3 +213,34 @@ Controls the head-related transfer function (HRTF) acoustic model: interaural ti
 - **Default:** `0.0` deg
 - **What It Does:** Tilts the virtual listener's head side-to-side (`Roll` in degrees).
 - **Practical Tip:** Keep at `0°` unless matching external head-tracking IMU sensors.
+
+### 23. Use Custom .sofa/.wav HRIR (`hrtf_sofa_enable`)
+
+- **Type:** Boolean Toggle
+- **Default:** Off (enabled automatically when you load a `.sofa` or `.wav` HRIR file via **Load .sofa/.wav HRIR...**)
+- **What It Does:** Switches `BinauralDSP` from the built-in parametric HRTF model to real-time spherical convolution using your loaded `.sofa` (AES69 HDF5) or stereo `.wav` HRIR dataset, with spherical nearest-neighbor interpolation across azimuth and elevation.
+
+### 24. MagLS Dual-Band Binaural Decode (`hoa_magls_enable`)
+
+- **Type:** Boolean Toggle
+- **Default:** On
+- **What It Does:** Enables **Magnitude Least-Squares (MagLS)** dual-band binaural refinement: preserves exact interaural phase/ITD below `hoa_magls_xover_hz` while applying energy-preserving orthogonal phase dispersion above the crossover to eliminate high-frequency comb filtering.
+
+### 25. MagLS Phase Crossover (`hoa_magls_xover_hz`)
+
+- **Type:** Continuous Float Slider
+- **Range:** `800.0` to `3500.0` Hz
+- **Default:** `1800.0` Hz
+- **What It Does:** Sets the crossover frequency between phase-exact low-band ITD rendering and MagLS high-band magnitude preservation.
+
+### 26. Headphone Target Curve (`hp_cal_profile`)
+
+- **Type:** Profile Selector (`0` .. `9`, also selectable from the Settings **HP:** dropdown)
+- **Profiles:** `0` Flat/Bypass, `1` Harman Over-Ear 2018 Target, `2` Sennheiser HD 650 / 6XX, `3` Sennheiser HD 800S, `4` Beyerdynamic DT 1990 Pro, `5` Beyerdynamic DT 770 Pro, `6` HiFiMAN Sundara, `7` Sony MDR-7506, `8` Audio-Technica ATH-M50x, `9` Apple AirPods Max.
+
+### 27. Headphone EQ Compensation (`hp_cal_strength`)
+
+- **Type:** Continuous Float Slider
+- **Range:** `0.0` to `100.0` %
+- **Default:** `100.0` %
+- **What It Does:** Scales the 5-band parametric EQ compensation gain of the selected headphone target curve from `0%` (dry) to `100%` (full Harman/AutoEq target compensation).
